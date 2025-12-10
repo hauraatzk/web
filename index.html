@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PALAS KOPI — Rumah Nenek Vibes</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #8B4513;
+    --secondary: #D2B48C;
+    --accent: #F5DEB3;
+    --light: #FAF0E6;
+    --dark: #2F1B14;
+    --gray: #A0522D;
+    --cream: #FFF8DC;
+    --white: #FFFFFF;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top:0; left:0; width:100%;
+    background: var(--white);
+    padding:1rem 0;
+    box-shadow:0 3px 15px rgba(0,0,0,0.1);
+    z-index:1000;
+  }
+
+  .container {
+    max-width:1200px;
+    margin:auto;
+    padding:0 1rem;
+  }
+
+  nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .logo {
+    font-family: "Cinzel", serif;
+    font-size:2rem;
+    color: var(--primary);
+    font-weight:700;
+    letter-spacing:2px;
+  }
+
+  .nav-links {
+    display:flex;
+    list-style:none;
+  }
+
+  .nav-links li { margin-left:2rem; }
+
+  .nav-links a {
+    text-decoration:none;
+    font-weight:600;
+    color:var(--dark);
+    transition:0.3s;
+  }
+
+  .nav-links a:hover {
+    color:var(--primary);
+    transform:translateY(-2px);
+  }
+
+  /* HERO */
+  .hero {
+    height: 90vh;
+    background:linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+      url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:0 1rem;
+  }
+
+  .hero h1 {
+    font-family:"Cinzel", serif;
+    font-size:4rem;
+    margin-bottom:1rem;
+  }
+
+  .hero p {
+    max-width:650px;
+    margin:auto;
+    font-size:1.3rem;
+    opacity:0.9;
+    margin-bottom:2rem;
+  }
+
+  .btn {
+    background:var(--accent);
+    padding:1rem 2.5rem;
+    border-radius:40px;
+    color:var(--dark);
+    font-weight:600;
+    text-decoration:none;
+    transition:0.3s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+  }
+
+  .btn:hover {
+    transform:translateY(-4px);
+    background:var(--secondary);
+  }
+
+  /* SECTION TITLES */
+  h2 {
+    font-family:"Cinzel", serif;
+    font-size:2.5rem;
+    text-align:center;
+    color:var(--primary);
+    margin-bottom:2rem;
+  }
+
+  /* ABOUT */
+  .about {
+    background:var(--white);
+    padding:4rem 0;
+  }
+
+  .about p {
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    font-size:1.1rem;
+  }
+
+  /* MENU */
+  .menu {
+    background:var(--light);
+    padding:4rem 0;
+  }
+
+  .filters {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-bottom:3rem;
+  }
+
+  .filter-btn {
+    padding:0.7rem 1.4rem;
+    border-radius:30px;
+    border:2px solid var(--primary);
+    background:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+  }
+
+  .filter-btn.active,
+  .filter-btn:hover {
+    background:var(--primary);
+    color:white;
+  }
+
+  .menu-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:1.5rem;
+    padding:0 1rem;
+  }
+
+  .menu-item {
+    background:white;
+    padding:2rem;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    text-align:center;
+    transition:0.3s;
+  }
+
+  .menu-item:hover {
+    transform:translateY(-8px);
+    box-shadow:0 14px 30px rgba(0,0,0,0.15);
+  }
+
+  .menu-item img {
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:1rem;
+  }
+
+  .menu-item h3 {
+    font-family:"Playfair Display", serif;
+    margin-bottom:0.5rem;
+    font-size:1.3rem;
+    color:var(--dark);
+  }
+
+  .menu-item .price {
+    font-size:1.2rem;
+    margin-top:1rem;
+    font-weight:700;
+    color:var(--primary);
+  }
+
+  /* LOCATION */
+  .location {
+    background:white;
+    padding:4rem 0;
+  }
+
+  .location p {
+    text-align:center;
+    margin-bottom:2rem;
+    font-size:1.1rem;
+    color:var(--gray);
+  }
+
+  .map {
+    max-width:800px;
+    margin:auto;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+  }
+
+  /* FOOTER */
+  footer {
+    background:var(--dark);
+    color:white;
+    padding:2rem 0;
+    text-align:center;
+  }
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <div class="logo">PALAS KOPI</div>
+    <ul class="nav-links">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#location">Lokasi</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>PALAS KOPI</h1>
+    <p>Ngopi kayak pulang ke rumah nenek — hangat, cozy, dan penuh nostalgia.</p>
+    <a href="#menu" class="btn">Lihat Menu</a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2>Tentang PALAS KOPI</h2>
+  <p>Palas Kopi berdiri sebagai wujud kecintaan kami terhadap kekayaan kopi Nusantara. 
+    Berawal dari semangat untuk menyajikan biji kopi terbaik, kami bukan sekadar kedai kopi biasa, 
+    melainkan sebuah roastery independen yang berlokasi di Depok. Kami percaya bahwa setiap cangkir kopi memiliki kisah. 
+    Itulah mengapa kami mengolah setiap biji kopi dengan passion dan ketelitian tinggi, 
+    dari proses pemilihan biji di petani hingga penyangraian (roasting) yang sempurna di dapur kami. 
+    Palas Kopi hadir untuk menjadi rumah bagi penikmat kopi yang mencari kualitas, konsistensi, dan pengalaman rasa otentik.</p>
+</section>
+
+<section id="menu" class="menu">
+  <h2>Menu Lengkap</h2>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Semua</button>
+    <button class="filter-btn" data-filter="coffee">Coffee</button>
+    <button class="filter-btn" data-filter="noncoffee">Non-Coffee</button>
+    <button class="filter-btn" data-filter="specialty">Specialty Drinks</button>
+    <button class="filter-btn" data-filter="tea">Tea</button>
+    <button class="filter-btn" data-filter="food">Food</button>
+    <button class="filter-btn" data-filter="snack">Snack</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="location" class="location">
+  <h2>Lokasi PALAS KOPI</h2>
+  <p>Jl. Pala No.2, Beji Tim., Kecamatan Beji, Kota Depok, Jawa Barat 16422</p>
+
+  <div class="map">
+    <iframe 
+      src="https://maps.google.com/maps?q=jl%20pala%202%20beji%20timur&t=&z=15&ie=UTF8&iwloc=&output=embed"
+      width="100%" height="400" style="border:0;" loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 PALAS KOPI. All rights reserved.</p>
+</footer>
+
+<script>
+  const menuData = [
+    // COFFEE
+    {cat:'coffee', name:'Kopi Susu Tamu', price:'18K', img:'https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=400&q=80'},
+    {cat:'coffee', name:'Kopi Susu Remaja', price:'18K', img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80'},
+    {cat:'coffee', name:'Kopi Bapa', price:'18K', img:'https://images.unsplash.com/photo-b9tSbvCxZyg?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'coffee', name:'Cappuccino', price:'20K', img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80'},
+    {cat:'coffee', name:'Espresso', price:'7K', img:'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=400&q=80'},
+
+    // NON-COFFEE
+    {cat:'noncoffee', name:'Matcha', price:'18K', img:'https://images.unsplash.com/photo-1719858355188-e45017fb9a8a?auto=format&fit=crop&q=80'},
+    {cat:'noncoffee', name:'Coklat', price:'15K', img:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=400&q=80'},
+    {cat:'noncoffee', name:'Taro', price:'15K', img:'https://images.unsplash.com/photo-RP7y32Tq9pQ?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'noncoffee', name:'Susu Yakult', price:'18K', img:'https://images.unsplash.com/photo-RP7y32Tq9pQ?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'noncoffee', name:'Coklat Hazelnut', price:'22K', img:'https://images.unsplash.com/photo-Xv15mUdBasA?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'noncoffee', name:'Air Mineral', price:'5K', img:'https://images.unsplash.com/photo-hpHM0OlOHT0?auto=format&fit=crop&w=1200&q=80'},
+
+    // SPECIALTY
+    {cat:'specialty', name:'Caramel Latte', price:'23K', img:'https://images.unsplash.com/photo-1e5V69AQjgA?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'specialty', name:'Hazelnut Latte', price:'23K', img:'https://images.unsplash.com/photo-XaaT7S3oYd4?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'specialty', name:'Himalayan Caramel', price:'23K', img:'https://images.unsplash.com/photo-1bb1iX_8FtA?auto=format&fit=crop&w=1200&q=80'},
+
+    // TEA
+    {cat:'tea', name:'Lemon Tea', price:'18K', img:'https://images.unsplash.com/photo-kbch-i63YTg?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'tea', name:'Lychee Tea', price:'18K', img:'https://images.unsplash.com/photo-jdPk01lSdpw?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'tea', name:'Black Tea', price:'18K', img:'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=400&q=80'},
+
+    // FOOD
+    {cat:'food', name:'Nasi Ayam Nanban', price:'25K', img:'https://images.unsplash.com/photo-n5Z5-knT8Uk?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'food', name:'Nasi Gila', price:'20K', img:'https://images.unsplash.com/photo-2NjHclS09yY?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'food', name:'Mie Rantau', price:'20K', img:'https://images.unsplash.com/photo-RwAXb8Hv_sU?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'food', name:'Mie Kuah Anak Kost', price:'20K', img:'https://images.unsplash.com/photo-H5Hj8QV2Tx4?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'food', name:'Mie Goreng Tumis', price:'20K', img:'https://images.unsplash.com/photo-TNnhq2nUR8s?auto=format&fit=crop&w=1200&q=80'},
+
+    // SNACK
+    {cat:'snack', name:'Rujak Cireng', price:'16K', img:'https://images.unsplash.com/photo-fLyAhVYgEIk?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'snack', name:'Kentang Goreng', price:'18K', img:'https://images.unsplash.com/photo-BkWowglS_Uk?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'snack', name:'Cemilan Keluarga', price:'25K', img:'https://images.unsplash.com/photo-qfyI12WhgEs?auto=format&fit=crop&w=1200&q=80'},
+    {cat:'snack', name:'Donat', price:'15K', img:'https://images.unsplash.com/photo-vvUj5UQUw?auto=format&fit=crop&w=1200&q=80'},
+  ];
+
+  const menuGrid = document.getElementById("menuGrid");
+
+  function renderMenu(filter) {
+    menuGrid.innerHTML = "";
+
+    const filtered = filter === "all"
+      ? menuData
+      : menuData.filter(item => item.cat === filter);
+
+    filtered.forEach(item => {
+      menuGrid.innerHTML += `
+        <div class="menu-item fade">
+          <img src="${item.img}" alt="${item.name}">
+          <h3>${item.name}</h3>
+          <div class="price">${item.price}</div>
+        </div>
+      `;
+    });
+  }
+
+  renderMenu("all");
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelector(".filter-btn.active").classList.remove("active");
+      btn.classList.add("active");
+      renderMenu(btn.dataset.filter);
+    });
+  });
+</script>
+
+</body>
+</html>
